@@ -1,0 +1,64 @@
+.auth-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 44px 14px;
+}
+.auth-card {
+  width: 100%;
+  max-width: 380px;
+  background: #fff;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-card);
+  box-shadow: 0 2px 16px rgba(26, 26, 26, 0.06);
+  padding: 32px 28px;
+}
+.auth-logo { display: flex; justify-content: center; margin-bottom: 20px; }
+
+/* Same brand mark as the authenticated shell's header (AppShell.css) — these
+   pre-login pages don't import AppShell.css, so the pieces are duplicated
+   here rather than pulling in its unrelated nav/header rules. */
+.auth-logo .brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+  font-size: 15px;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  color: var(--color-ink);
+}
+.auth-logo .brand-badge {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  border: 2px solid var(--color-brand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--color-brand);
+  background: #fff;
+}
+.auth-logo .dim { color: var(--color-faint); font-weight: 700; }
+.auth-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.3px;
+  text-align: center;
+  margin: 0 0 6px;
+}
+.auth-sub { font-size: 13px; color: var(--color-muted); text-align: center; margin: 0 0 22px; }
+.field-row-between { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; font-size: 12.5px; }
+.link-accent { color: var(--color-brand); font-weight: 600; cursor: pointer; background: none; border: none; padding: 0; font-size: inherit; }
+.btn-full { width: 100%; justify-content: center; padding: 11px; font-size: 13.5px; }
+.auth-foot { text-align: center; font-size: 13px; color: var(--color-muted); margin-top: 20px; }
+.success-icon {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--color-success-soft); color: var(--color-success);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 14px;
+}

@@ -1,0 +1,66 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 26, 26, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 40;
+  padding: 16px;
+}
+.modal-box {
+  background: #fff;
+  border-radius: 22px;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.25);
+  max-height: 88vh;
+  overflow: auto;
+}
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 22px 24px 14px;
+}
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.3px;
+  margin: 0 0 4px;
+}
+.modal-sub { font-size: 12.5px; color: var(--color-faint); margin: 0; }
+.modal-close { border: none; background: none; cursor: pointer; color: var(--color-faint); padding: 4px; font-size: 16px; }
+.modal-form { padding: 4px 24px 24px; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+
+.role-pick { display: flex; gap: 8px; }
+.role-pick-opt {
+  flex: 1;
+  padding: 9px 12px;
+  border: 1px solid var(--color-field);
+  border-radius: var(--radius-icon);
+  background: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+.role-pick-opt.active { border-color: var(--color-brand); background: var(--color-brand-soft); color: var(--color-brand); }
+
+.perm-list {
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-icon);
+  padding: 4px 12px;
+}
+.perm-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 0;
+  font-size: 13px;
+  border-bottom: 1px solid var(--color-hairline);
+  cursor: pointer;
+}
+.perm-row:last-child { border-bottom: none; }

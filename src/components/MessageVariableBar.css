@@ -1,0 +1,30 @@
+.mvb-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.mvb-label { font-size: 12.5px; font-weight: 500; color: var(--color-faint); }
+.mvb-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 8px;
+  border: 1px solid var(--color-edge);
+  background: #fff;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-brand);
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.mvb-chip:hover { border-color: rgba(7, 94, 84, 0.4); background: var(--color-brand-wash); }
+.mvb-plus { color: var(--color-faint); }
+.mvb-name { font-family: var(--font-mono); }
+.mvb-custom-form { display: inline-flex; }
+.mvb-custom-input {
+  width: 130px;
+  border-radius: 8px;
+  border: 1px solid var(--color-brand);
+  padding: 4px 10px;
+  font-size: 13px;
+  font-family: var(--font-mono);
+  outline: none;
+  color: var(--color-ink);
+}

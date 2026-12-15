@@ -1,0 +1,42 @@
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: var(--radius-icon);
+  padding: 10px 14px;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+.banner-icon { display: flex; flex-shrink: 0; }
+.banner-msg { flex: 1; line-height: 1.5; }
+.banner-dismiss {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  opacity: 0.6;
+  cursor: pointer;
+  padding: 2px;
+  border-radius: 6px;
+  transition: opacity 0.15s, background-color 0.15s;
+}
+.banner-dismiss:hover { opacity: 1; background: rgba(0, 0, 0, 0.06); }
+
+.banner-error { background: var(--color-danger-soft); border: 1px solid #f3c6c6; color: var(--color-danger); }
+.banner-success { background: var(--color-success-soft); border: 1px solid #b9e8cc; color: var(--color-success); }
+.banner-warning { background: var(--color-warn-soft); border: 1px solid #f0dca8; color: var(--color-warn-deep); }
+.banner-info { background: var(--color-brand-soft); border: 1px solid var(--color-brand-tint); color: var(--color-brand); }
+
+.banner-success code {
+  background: rgba(13, 124, 66, 0.1);
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+}
+
+/* For banners rendered inside a panel that already has its own side padding
+   (e.g. Links.jsx's toolbar area) — same banner, just inset to match. */
+.banner-inset { margin: 0 24px 16px; }

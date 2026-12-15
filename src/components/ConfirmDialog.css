@@ -1,0 +1,20 @@
+.confirm-box { max-width: 400px; }
+.confirm-body { margin-top: 6px; line-height: 1.55; }
+.confirm-actions { padding: 0 24px 24px; margin-top: 0; }
+
+.btn-danger {
+  background: var(--color-danger);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-btn);
+  padding: 10px 20px;
+  font-weight: 600;
+  font-size: 13.5px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+.btn-danger:hover { background: var(--color-danger-deep); }
+.btn-danger:disabled { opacity: 0.6; cursor: not-allowed; }

@@ -1,0 +1,107 @@
+.an-head { align-items: center; }
+.an-head-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.an-updated { font-size: 12.5px; white-space: nowrap; color: var(--color-muted); }
+.an-tz { font-size: 12.5px; white-space: nowrap; color: var(--color-faint); }
+
+.an-geo-head { flex-wrap: nowrap; }
+.an-geo-head > div:first-child { min-width: 0; overflow: hidden; }
+.an-geo-head .panel-title,
+.an-geo-head .panel-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.an-geo-range { color: var(--color-hint); }
+
+.an-geo-toggle {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 2px;
+  border: 1px solid var(--color-edge);
+  background: #fff;
+  border-radius: 999px;
+  padding: 3px;
+  margin-left: auto;
+}
+.an-geo-toggle button {
+  border: none;
+  background: none;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-faint);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+.an-geo-toggle button:hover:not(.active) { background: var(--color-surface); color: var(--color-muted); }
+.an-geo-toggle button.active { background: var(--color-brand-soft); color: var(--color-brand); }
+
+.an-archive-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--color-hairline);
+  background: var(--color-surface);
+  border-radius: 14px;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+}
+.an-archive-icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--color-brand-soft);
+  color: var(--color-brand);
+  flex-shrink: 0;
+}
+.an-archive-banner p { flex: 1; min-width: 180px; font-size: 13px; color: var(--color-muted); margin: 0; }
+.an-archive-banner strong { color: var(--color-ink); }
+.an-archive-banner a { font-size: 13px; font-weight: 600; color: var(--color-brand); white-space: nowrap; }
+.an-archive-banner a:hover { text-decoration: underline; }
+
+.an-stat-grid { grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 18px; }
+
+/* .an-change-pill now lives in shared.css — Dashboard's Link Clicks card
+   reuses the same "-X% vs previous period" badge. */
+
+.an-chart-panel { margin-bottom: 18px; display: flex; flex-direction: column; }
+.an-table-panel { margin-bottom: 18px; overflow: hidden; }
+
+.an-breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.an-breakdown-grid .panel { margin-bottom: 0; }
+
+.an-product-list { display: flex; flex-direction: column; gap: 14px; }
+.an-product-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 13px; }
+.an-product-row a { font-weight: 600; color: var(--color-ink); }
+.an-product-row a:hover { color: var(--color-brand); }
+.an-product-disabled { font-weight: 600; color: var(--color-hint); }
+.an-product-suffix { color: var(--color-faint); font-weight: 400; }
+.an-product-row strong { font-weight: 600; color: var(--color-ink); }
+
+.an-bars { display: flex; flex-direction: column; gap: 14px; }
+.an-bar-row { font-size: 13px; }
+.an-bar-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+.an-bar-label { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; color: var(--color-ink); text-transform: capitalize; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.an-bar-value { font-variant-numeric: tabular-nums; color: var(--color-ink); font-weight: 600; white-space: nowrap; flex-shrink: 0; }
+.an-bar-pct { color: var(--color-faint); font-weight: 400; display: inline-block; width: 36px; text-align: right; }
+.an-bar-track { height: 6px; border-radius: 999px; background: var(--color-hairline); overflow: hidden; }
+.an-bar-fill { height: 100%; border-radius: 999px; }
+
+.an-empty { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 20px 10px; color: var(--color-faint); font-size: 13px; text-align: center; }
+
+@media (max-width: 1100px) {
+  .an-stat-grid { grid-template-columns: repeat(3, 1fr); }
+  .an-breakdown-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 760px) {
+  .an-head { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 640px) {
+  .an-stat-grid { grid-template-columns: repeat(2, 1fr); }
+  .an-breakdown-grid { grid-template-columns: 1fr; }
+}

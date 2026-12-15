@@ -1,0 +1,192 @@
+.btn-new-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 20px;
+  border-radius: 14px;
+  border: none;
+  background: var(--color-brand);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(7, 94, 84, 0.25);
+  transition: background-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.btn-new-link:hover { background: var(--color-brand-deep); box-shadow: 0 4px 16px rgba(7, 94, 84, 0.3); transform: translateY(-1px); }
+.btn-new-link:active { transform: scale(0.97); }
+
+.links-panel { overflow: hidden; }
+
+.links-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--color-hairline);
+}
+.links-search-box {
+  flex: 1;
+  min-width: 220px;
+  max-width: 448px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--color-field);
+  border-radius: 12px;
+  padding: 10px 16px;
+  color: var(--color-faint);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.links-search-box:focus-within { border-color: var(--color-brand); box-shadow: 0 0 0 2px rgba(7, 94, 84, 0.1); }
+.links-search-box svg { flex-shrink: 0; }
+.links-search-box input { border: none; outline: none; background: none; font-size: 13.5px; width: 100%; color: var(--color-ink); font-family: inherit; }
+.links-search-box input::placeholder { color: var(--color-faint); }
+.links-search-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: none;
+  background: var(--color-hairline);
+  color: var(--color-muted);
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+.links-search-clear:hover { background: var(--color-edge-strong); color: var(--color-ink); }
+
+.links-toolbar-right { display: flex; align-items: center; gap: 10px; margin-left: auto; flex-wrap: wrap; }
+
+.filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.filter-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--color-edge);
+  background: #fff;
+  color: var(--color-faint);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pill-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 16px;
+  min-width: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--color-hairline);
+  color: var(--color-muted);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+.filter-pill.active { border-color: var(--color-brand-tint); background: var(--color-brand-soft); color: var(--color-brand); }
+.filter-pill.active .pill-count { background: var(--color-brand); color: #fff; }
+
+.toolbar-divider { width: 1px; height: 20px; background: var(--color-edge); flex-shrink: 0; }
+
+.view-toggle {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--color-edge);
+  border-radius: 999px;
+  padding: 4px;
+}
+.view-toggle button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: none;
+  color: var(--color-faint);
+  cursor: pointer;
+}
+.view-toggle button.active { background: var(--color-brand-soft); color: var(--color-brand); }
+
+.more-actions-btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: none;
+  color: var(--color-faint);
+  cursor: pointer;
+}
+.more-actions-btn:hover { background: var(--color-surface); color: var(--color-muted); }
+
+.link-cell { max-width: 320px; }
+.link-cell-inner { display: flex; align-items: center; gap: 12px; }
+.link-avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgb(232, 245, 242);
+  color: rgb(7, 94, 84);
+  flex-shrink: 0;
+}
+.link-cell-text { min-width: 0; }
+.owner-email { font-size: 12px; color: var(--color-faint); margin-top: 1px; }
+
+.clicks-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--color-hairline);
+  color: var(--color-ink);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+tr.clickable:hover .clicks-badge { background: var(--color-brand-soft); color: var(--color-brand); }
+
+.type-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.status-pill.published { background: var(--color-success-soft); color: var(--color-success); }
+.status-pill.archived { background: var(--color-hairline); color: var(--color-muted); }
+.status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--color-wa); display: inline-block; }
+
+.col-chevron { width: 40px; }
+.row-chevron { color: var(--color-faint); display: inline-flex; transition: color 0.15s; }
+tr.clickable:hover .row-chevron { color: var(--color-brand); }
+/* .row-chevron-btn lives in shared.css — reused on Dashboard's Top Performing
+   Links list too. */
+
+/* .links-pagination and the shared .pagination-* classes now live in
+   shared.css since LinkAnalytics reuses the identical pattern. */
+
+@media (max-width: 640px) {
+  .links-toolbar { flex-direction: column; align-items: stretch; }
+  .links-search-box { max-width: none; }
+  .links-toolbar-right { margin-left: 0; justify-content: space-between; }
+}

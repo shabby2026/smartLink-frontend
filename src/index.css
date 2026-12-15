@@ -1,0 +1,70 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap");
+
+:root {
+  --font-body: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --color-ink: #1a1a1a;
+  --color-muted: #6b6560;
+  --color-faint: #736e68;
+  --color-hint: #b0ada8;
+  --color-quiet: #c5c1bc;
+  --color-canvas: #f6f5f1;
+  --color-surface: #fafaf8;
+  --color-tile: #fafaf9;
+  --color-hairline: #f0eeea;
+  --color-edge: #e8e6e1;
+  --color-edge-strong: #d4d1cc;
+  --color-field: #b0ada8;
+
+  --color-brand: #075e54;
+  --color-brand-deep: #064d45;
+  --color-brand-soft: #e8f5f2;
+  --color-brand-wash: #f2f8f7;
+  --color-brand-tint: #bcdcd6;
+
+  --color-success: #0d7c42;
+  --color-success-soft: #edfcf2;
+  --color-wa: #25d366;
+  --color-warn: #c47f17;
+  --color-warn-deep: #9a6312;
+  --color-warn-soft: #fef8e8;
+  --color-warn-dot: #e0a93b;
+  --color-danger: #dc2626;
+  --color-danger-soft: #fef2f2;
+  --color-danger-deep: #991b1b;
+  --color-field-strong: #8c8882;
+
+  --icon-blue: #2563eb; --icon-blue-bg: #eff6ff;
+  --icon-purple: #7c3aed; --icon-purple-bg: #f3f0ff;
+  --icon-amber: #9a6312; --icon-amber-bg: #fef8e8;
+
+  --radius-card: 20px;
+  --radius-btn: 14px;
+  --radius-icon: 12px;
+
+  /* single source of truth for the width every shell row (top bar, nav, page
+     body) aligns to — change this once, everything stays in lockstep;
+     matches walink's own max-w-310 (310 * 0.25rem = 1240px) */
+  --shell-max-width: 1240px;
+  --shell-gutter: 24px;
+
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; }
+img { max-width: 100%; }
+.tabular { font-variant-numeric: tabular-nums; }

@@ -1,0 +1,16 @@
+.ar-head { align-items: flex-start; }
+.ar-title { display: flex; align-items: center; gap: 10px; }
+.ar-title-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--color-hairline);
+  color: var(--color-muted);
+  flex-shrink: 0;
+}
+
+.ar-section { margin-bottom: 28px; }
+.ar-section-title { font-size: 15px; font-weight: 600; color: var(--color-ink); margin: 0 0 12px; }
+.ar-panel { overflow: hidden; margin-bottom: 0; }

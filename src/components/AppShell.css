@@ -1,0 +1,295 @@
+/* .shell-row is the ONE place that sets max-width + centering + side gutter.
+   The top bar and nav bar backgrounds span the full viewport, but their
+   content sits inside .shell-row at the same width as the page body below —
+   this is what keeps every row of the UI aligned instead of the header
+   stretching edge-to-edge while the body stays boxed in. Matches walink's
+   own header structure (max-w-310 container, h-16 top row, separate nav row). */
+.shell {
+  min-height: 100%;
+  display: flex;
+}
+.shell-row {
+  max-width: var(--shell-max-width);
+  margin: 0 auto;
+  padding: 0 var(--shell-gutter);
+  display: flex;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.shell-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.shell-top {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--color-hairline);
+  background: #fff;
+}
+.shell-top .shell-row {
+  height: 64px;
+  gap: 12px;
+  max-width: none;
+}
+
+.rail-brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+  font-size: 15px;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  flex-shrink: 0;
+  color: var(--color-ink);
+  cursor: pointer;
+  padding: 4px 10px 18px;
+  text-decoration: none;
+}
+.brand-badge {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  border: 2px solid var(--color-brand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--color-brand);
+  background: #fff;
+  flex-shrink: 0;
+}
+.dim { color: var(--color-faint); font-weight: 700; }
+
+/* ===================== LEFT SIDEBAR (Concept 05) ===================== */
+.rail {
+  width: 236px;
+  flex-shrink: 0;
+  background: #fff;
+  border-right: 1px solid var(--color-hairline);
+  display: flex;
+  flex-direction: column;
+  padding: 18px 12px 16px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  overflow-y: auto;
+  z-index: 60;
+}
+.rail-section-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-faint);
+  padding: 14px 10px 6px;
+}
+.rail-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-muted);
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.rail-item svg { flex-shrink: 0; }
+.rail-item:hover:not(.disabled) { background: var(--color-surface); color: var(--color-ink); }
+.rail-item.active { background: var(--color-brand-soft); color: var(--color-brand); }
+.rail-item.disabled { color: var(--color-hint); cursor: not-allowed; }
+
+.rail-divider { height: 1px; background: var(--color-hairline); margin: 10px 6px; }
+
+.rail-foot { margin-top: auto; padding-top: 10px; }
+.rail-upsell {
+  padding: 10px;
+  font-size: 11.5px;
+  color: var(--color-faint);
+  line-height: 1.5;
+}
+
+.search-box {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--color-canvas);
+  border: 1px solid var(--color-field);
+  border-radius: 12px;
+  padding: 10px 16px;
+  color: var(--color-faint);
+  max-width: 480px;
+  margin: 0 auto;
+  transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.search-box:focus-within {
+  background: #fff;
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 3px rgba(7, 94, 84, 0.1);
+}
+.search-box svg { flex-shrink: 0; }
+.search-box input {
+  border: none;
+  background: none;
+  outline: none;
+  font-size: 13.5px;
+  color: var(--color-ink);
+  width: 100%;
+  font-family: inherit;
+}
+.search-box input::placeholder { color: var(--color-faint); }
+
+.shell-actions { margin-left: auto; flex-shrink: 0; display: flex; align-items: center; gap: 8px; }
+.acct-menu-anchor { position: relative; flex-shrink: 0; }
+
+.btn-create {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 20px;
+  border-radius: 14px;
+  border: none;
+  background: var(--color-brand);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(7, 94, 84, 0.25);
+  transition: background-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.btn-create:hover { background: var(--color-brand-deep); box-shadow: 0 4px 16px rgba(7, 94, 84, 0.3); transform: translateY(-1px); }
+.btn-create:active { transform: scale(0.97); }
+
+.acct-trigger {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 36px;
+  padding: 4px 10px 4px 4px;
+  border-radius: 999px;
+  border: 1px solid var(--color-edge);
+  background: #fff;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+.acct-trigger:hover { border-color: var(--color-edge-strong); background: var(--color-surface); color: var(--color-ink); }
+.acct-trigger[aria-expanded="true"] { border-color: var(--color-edge-strong); background: var(--color-surface); color: var(--color-ink); }
+.acct-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.acct-chevron { display: flex; transition: transform 0.2s; }
+.acct-chevron.open { transform: rotate(180deg); }
+
+.acct-dd {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: #fff;
+  border: 1px solid var(--color-hairline);
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  width: 256px;
+  max-width: calc(100vw - 32px);
+  padding: 6px 0;
+  z-index: 30;
+  overflow: hidden;
+}
+.acct-dd-head {
+  padding: 6px 16px 12px;
+  border-bottom: 1px solid var(--color-hairline);
+  margin-bottom: 6px;
+}
+.acct-dd-email {
+  font-size: 12.5px;
+  color: var(--color-faint);
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.acct-dd-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 16px;
+  border: none;
+  background: none;
+  color: var(--color-ink);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+.acct-dd-item:hover { background: var(--color-surface); }
+.acct-dd-icon { display: flex; align-items: center; justify-content: center; width: 20px; color: var(--color-muted); flex-shrink: 0; }
+.acct-dd-ext { margin-left: auto; color: var(--color-faint); display: flex; }
+.acct-dd-item.danger { color: var(--color-danger); }
+.acct-dd-item.danger .acct-dd-icon { color: var(--color-danger); }
+.acct-dd-item.danger:hover { background: var(--color-danger-soft); }
+.acct-dd-divider { margin: 6px 0; border-top: 1px solid var(--color-hairline); }
+
+.page {
+  padding: 20px 0 50px;
+  flex: 1;
+}
+.page .shell-row { display: block; max-width: none; }
+
+.shell-footer { border-top: 1px solid var(--color-edge); padding: 20px 0; flex-shrink: 0; }
+.shell-footer-row {
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: none;
+}
+.shell-footer-copy { font-size: 13px; color: var(--color-faint); text-align: center; }
+.shell-footer-copy strong { font-weight: 600; color: var(--color-brand); }
+.shell-footer-links { display: flex; align-items: center; gap: 20px; }
+.shell-footer-links a { font-size: 13px; color: var(--color-faint); text-decoration: none; transition: color 0.15s; }
+.shell-footer-links a:hover { color: var(--color-ink); }
+
+@media (min-width: 640px) {
+  .shell-footer-row { flex-direction: row; }
+}
+
+/* Matches walink's own breakpoint: the search bar is hidden below md (768px)
+   rather than shrinking, same as the real header's `hidden md:flex`. */
+@media (max-width: 768px) {
+  .search-box { display: none; }
+}
+@media (max-width: 900px) {
+  .rail { position: fixed; left: 0; transform: translateX(-100%); transition: transform 0.2s; }
+  .shell-top .shell-row { padding-left: 16px; }
+}
+@media (max-width: 640px) {
+  .shell-row { padding: 0 16px; }
+  .shell-top .shell-row { gap: 8px; }
+  .btn-create { padding: 10px 14px; }
+  .btn-create-label { display: none; }
+}
+@media (max-width: 400px) {
+  .shell-row { padding: 0 12px; }
+  .acct-dd { right: -12px; }
+}

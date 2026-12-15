@@ -1,0 +1,119 @@
+.cl-title { font-size: 24px !important; }
+
+.cl-grid {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 20px;
+  align-items: start;
+}
+.cl-col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.cl-col .panel { margin-bottom: 0; }
+
+/* Shared form pieces (.cl-slug-box, .cl-type-grid, .cl-radio-group,
+   .cl-phone-box, .cl-field-foot, .cl-locked-panel/.cl-locked-body/.cl-locked-sub)
+   live in shared.css since LinkDetail.jsx (the edit page) reuses them too. */
+
+.cl-locked-sub { margin-bottom: 16px; }
+.cl-locked-overlay {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--color-hairline);
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.cl-locked-card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid var(--color-edge);
+  border-radius: 16px;
+  padding: 18px 20px;
+  max-width: 320px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.09);
+}
+.cl-locked-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--color-brand-soft);
+  color: var(--color-brand);
+}
+.cl-locked-card p { font-size: 14px; font-weight: 600; color: var(--color-ink); margin: 0; line-height: 1.35; }
+.btn-premium-sm {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: none;
+  background: var(--color-brand-soft);
+  color: var(--color-brand);
+  padding: 8px 16px;
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-premium-sm:hover { background: var(--color-brand-tint); }
+
+.cl-checklist-head { display: flex; justify-content: space-between; align-items: center; }
+.cl-checklist-count { font-size: 12.5px; font-weight: 500; color: var(--color-faint); font-variant-numeric: tabular-nums; }
+.cl-checklist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.cl-checklist li { display: flex; align-items: center; gap: 12px; padding: 4px 0; }
+.cl-checklist-dot {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--color-edge);
+  color: transparent;
+  flex-shrink: 0;
+}
+.cl-checklist-dot.done { border: none; background: var(--color-brand); color: #fff; }
+.cl-checklist-label { flex: 1; font-size: 13px; color: var(--color-muted); }
+.cl-checklist li:has(.cl-checklist-dot.done) .cl-checklist-label { color: var(--color-brand); font-weight: 500; }
+.cl-checklist-tag { flex-shrink: 0; font-size: 11px; font-weight: 600; }
+.cl-checklist-tag.premium { color: var(--color-brand); }
+.cl-checklist-tag.warn { color: var(--color-warn-deep); }
+.cl-checklist-tag.muted { color: var(--color-faint); font-weight: 500; }
+
+.cl-checklist-progress { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--color-hairline); }
+.cl-checklist-progress-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 12.5px;
+  color: var(--color-muted);
+}
+.cl-checklist-progress-count { font-weight: 700; color: var(--color-ink); }
+.cl-checklist-progress-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-hairline);
+  overflow: hidden;
+}
+.cl-checklist-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--color-brand);
+  transition: width 0.25s ease;
+}
+.cl-checklist-progress-caption { margin: 8px 0 0; font-size: 12px; color: var(--color-faint); }
+
+@media (max-width: 980px) {
+  .cl-grid { grid-template-columns: 1fr; }
+  .cl-col-side { order: -1; }
+}
