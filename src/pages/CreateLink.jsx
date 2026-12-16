@@ -4,7 +4,8 @@ import AppShell from "../components/AppShell";
 import { useToast } from "../components/toast/ToastProvider";
 import Banner from "../components/Banner";
 import MessageVariableBar from "../components/MessageVariableBar";
-import CountryCodeSelect, { COUNTRIES } from "../components/CountryCodeSelect";
+import CountryCodeSelect from "../components/CountryCodeSelect";
+import { useCountryStore } from "../store/countryStore";
 import {
   IconChevronLeft, IconPhone, IconCatalog, IconChannel, IconUsers,
   IconUsername, IconCrown, IconCheck, IconSmartLink,
@@ -37,6 +38,7 @@ const CHECKLIST = [
 const CreateLink = () => {
   const navigate = useNavigate();
   const toast = useToast();
+  const countries = useCountryStore((s) => s.countries);
 
   const [slug, setSlug] = useState("");
   const [name, setName] = useState("");
@@ -104,7 +106,7 @@ const CreateLink = () => {
     setError("");
     setLoading(true);
     try {
-      const dialCode = COUNTRIES.find((c) => c.alpha === countryAlpha)?.code || "";
+      const dialCode = countries.find((c) => c.alpha === countryAlpha)?.dialCode || "";
       const fullNumber = `+${dialCode} ${destinationNumber.trim()}`;
       const res = await createLink({ slug, name, destinationNumber: fullNumber, destinationMessage });
       toast.success("Link created.");

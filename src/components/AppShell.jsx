@@ -9,7 +9,7 @@ import ProductTour from "./ProductTour";
 import {
   IconUser, IconChevronDown, IconSettings, IconCompass, IconLogout, IconPlus,
   IconGrid, IconChainLink, IconUsers, IconForm, IconShop,
-  IconArchiveBox, IconCode, IconSmartLink, IconMultilink, IconBarChart,
+  IconArchiveBox, IconCode, IconSmartLink, IconMultilink, IconBarChart, IconGlobe,
 } from "./icons";
 import "./AppShell.css";
 
@@ -97,9 +97,14 @@ const AppShell = ({ children }) => {
           <IconCode size={16} /> AI and API
         </span>
         {account?.role === "SUPERADMIN" && (
-          <NavLink to="/admin/users" className={({ isActive }) => `rail-item ${isActive ? "active" : ""}`}>
-            <IconUsers size={16} /> Users
-          </NavLink>
+          <>
+            <NavLink to="/admin/users" className={({ isActive }) => `rail-item ${isActive ? "active" : ""}`}>
+              <IconUsers size={16} /> Users
+            </NavLink>
+            <NavLink to="/admin/countries" className={({ isActive }) => `rail-item ${isActive ? "active" : ""}`}>
+              <IconGlobe size={16} /> Countries
+            </NavLink>
+          </>
         )}
 
         <div className="rail-foot">

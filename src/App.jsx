@@ -11,6 +11,7 @@ import CreateLink from "./pages/CreateLink";
 import LinkDetail from "./pages/LinkDetail";
 import LinkAnalytics from "./pages/LinkAnalytics";
 import Users from "./pages/Users";
+import Countries from "./pages/Countries";
 import Settings from "./pages/Settings";
 import Analytics from "./pages/Analytics";
 import Archive from "./pages/Archive";
@@ -33,6 +34,7 @@ function App() {
           <Route path="/archive" element={<ProtectedRoute><Archive /></ProtectedRoute>} />
           <Route path="/settings" element={<ProtectedRoute><Settings /></ProtectedRoute>} />
           <Route path="/admin/users" element={<SuperAdminRoute><Users /></SuperAdminRoute>} />
+          <Route path="/admin/countries" element={<SuperAdminRoute><Countries /></SuperAdminRoute>} />
 
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
           <Route path="*" element={<Navigate to="/dashboard" replace />} />

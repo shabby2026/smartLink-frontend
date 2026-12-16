@@ -4,7 +4,8 @@ import AppShell from "../components/AppShell";
 import { useAuthStore } from "../store/authStore";
 import { useToast } from "../components/toast/ToastProvider";
 import MessageVariableBar from "../components/MessageVariableBar";
-import CountryCodeSelect, { COUNTRIES } from "../components/CountryCodeSelect";
+import CountryCodeSelect from "../components/CountryCodeSelect";
+import { useCountryStore } from "../store/countryStore";
 import {
   IconChevronLeft, IconCopy, IconOpenNewTab, IconDuplicate, IconRefresh,
   IconPhone, IconCatalog, IconChannel, IconUsers, IconUsername, IconCrown,
@@ -43,10 +44,10 @@ const SHARE_SOURCES = [
 // Stored destination numbers are "+<dialcode> <local number>" (see CreateLink's
 // submit handler) — split that back into a country + the digits the phone-box
 // input should show, falling back to India if the dial code isn't recognized.
-const splitDestinationNumber = (full) => {
+const splitDestinationNumber = (full, countries) => {
   const match = /^\+(\d+)\s*(.*)$/.exec((full || "").trim());
   if (!match) return { alpha: "IN", local: full || "" };
-  const country = COUNTRIES.find((c) => c.code === match[1]);
+  const country = countries.find((c) => c.dialCode === match[1]);
   return { alpha: country?.alpha || "IN", local: match[2] };
 };
 
@@ -55,6 +56,7 @@ const LinkDetail = () => {
   const navigate = useNavigate();
   const toast = useToast();
   const isSuperAdmin = useAuthStore((s) => s.account?.role === "SUPERADMIN");
+  const countries = useCountryStore((s) => s.countries);
 
   const [link, setLink] = useState(null);
   const [name, setName] = useState("");
@@ -77,7 +79,7 @@ const LinkDetail = () => {
       const [linkRes, analyticsRes] = await Promise.all([getLinkById(id), getLinkAnalytics(id)]);
       setLink(linkRes.data);
       setName(linkRes.data.name || "");
-      const { alpha, local } = splitDestinationNumber(linkRes.data.destinationNumber);
+      const { alpha, local } = splitDestinationNumber(linkRes.data.destinationNumber, countries);
       setCountryAlpha(alpha);
       setDestinationNumber(local);
       setDestinationMessage(linkRes.data.destinationMessage || "");
@@ -88,7 +90,12 @@ const LinkDetail = () => {
     } finally {
       setLoading(false);
     }
-  }, [id]);
+  }, [id, countries]);
+
+  const ensureCountriesLoaded = useCountryStore((s) => s.ensureLoaded);
+  useEffect(() => {
+    ensureCountriesLoaded();
+  }, [ensureCountriesLoaded]);
 
   useEffect(() => {
     load();
@@ -109,7 +116,7 @@ const LinkDetail = () => {
     setSaving(true);
     setError("");
     try {
-      const dialCode = COUNTRIES.find((c) => c.alpha === countryAlpha)?.code || "";
+      const dialCode = countries.find((c) => c.alpha === countryAlpha)?.dialCode || "";
       const fullNumber = `+${dialCode} ${destinationNumber.trim()}`;
       const res = await updateLink(id, { name, destinationNumber: fullNumber, destinationMessage });
       setLink(res.data);
